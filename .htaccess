@@ -11,9 +11,15 @@ RewriteRule ^ https://www.reflexo-soins.fr%{REQUEST_URI} [L,R=301]
 # 2. /page/index.html -> /page/ (adresses propres)
 RewriteCond %{THE_REQUEST} \s/+(.*/)?index\.html[\s?] [NC]
 RewriteRule ^(.*/)?index\.html$ /$1 [L,R=301]
+# 3. Anciennes copies du site laissées dans le dépôt -> vraies pages
+RewriteRule ^1-SITE-a-mettre-dans-www/(.*)$ /$1 [L,R=301]
+RewriteRule ^www/(.*)$ /$1 [L,R=301]
+RewriteRule ^2-a-mettre-a-la-racine-du-FTP/ / [L,R=301]
+RewriteRule ^soins/soins/ /soins/ [L,R=301]
+RewriteRule ^premiere-seance/premiere-seance/ /premiere-seance/ [L,R=301]
 
 # Fichiers protégés
-<FilesMatch "^(config-formulaire\.php|config\.exemple\.php|LISEZ-MOI\.(md|txt)|README\.md|\.gitignore)$">
+<FilesMatch "^(config-formulaire\.php|config-formulaire\.exemple\.php|config\.exemple\.php|LISEZ-MOI.*\.(md|txt)|README\.md|formulaire-a-integrer\.html|\.gitignore)$">
   Require all denied
 </FilesMatch>
 
